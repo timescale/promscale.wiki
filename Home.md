@@ -16,3 +16,4 @@ Now update timescale-observability:
   - run `helm package chart`
   - Copy helm package into charts dir
   - Run `helm repo index charts` and upload new package and index.yaml (make sure to give public permissions)
+  - Create a release in the github web interface
