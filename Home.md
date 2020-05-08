@@ -2,11 +2,13 @@ Release checklist:
 
 This package proper:
   - Update helm-chart/Chart.yml and commit
+  - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1"` and `git push origin 0.1.0-alpha.1`
+  - run `GITHUB_TOKEN=??? goreleaser`
+  - docker push (3 tags)
   - Run `helm package helm-chart/`
   - Copy helm package into charts dir
   - Run `helm repo index charts` and upload new package and index.yaml (make sure to give public permissions)
-  - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1"`
-  - run goreleaser
+  - Edit github release message
 
 Now update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
