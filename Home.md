@@ -12,6 +12,8 @@ This package proper:
   - Run `helm repo index charts` and upload new package and index.yaml (make sure to give public permissions)
   - Edit github release message
 
+Update docker image for timescaledb-single if the extension has changed.
+
 Now update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
   - Update chart/values.yml: change `timescale-prometheus.image` to the appropriate tag. 
