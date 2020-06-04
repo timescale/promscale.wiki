@@ -5,7 +5,7 @@ This package proper:
   - Update main.Version in version_info.go
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
   - PR & Merge
-  - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1"` and `git push origin 0.1.0-alpha.1`
+  - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
   - run `GITHUB_TOKEN=??? goreleaser`
   - Run `helm package helm-chart/`
   - Copy helm package into charts dir
