@@ -3,7 +3,8 @@ Release checklist:
 This package proper:
   - Update helm-chart/Chart.yml 
   - Update main.Version in version_info.go
-  - Commit
+  - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
+  - PR & Merge
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1"` and `git push origin 0.1.0-alpha.1`
   - run `GITHUB_TOKEN=??? goreleaser`
   - Run `helm package helm-chart/`
