@@ -1,18 +1,14 @@
-The following is the list of labels we use the descriptions. Soon, the owners for each label will be updated.
+The following is the list of labels we use the descriptions. The basic structure
+is taken from the Prometheus project: https://github.com/prometheus/prometheus/wiki/Label-Names-and-Descriptions
+
 
 
 | *LABEL NAME*             |               Meaning                             |
 |:-------------------------|:--------------------------------------------------|
 | *COMPONENT LABELS*       |                                                   |
-| component/config         | Related to configuration and CLI flags.           |
-| component/local storage  | Related to local storage.                         |
-| component/notify         | Related to alerts and alert-manager.              |
-| component/promql         | Related to the query language.                    |
-| component/promtool       | Related to promtool.                              |
-| component/remote storage | Related to remote storage.                        |
-| component/rules          | Related to recording and alerting rules.          |
-| component/service discovery | Related to service discovery                   |
-| component/ui             | Related to UI and web API                         |
+| component/api.           | Related to the provided API                       |
+| component/write          | Related to writing data.                          |
+| component/read           | Related to reading data.                          |
 | &nbsp;                                                                       |
 | *KIND LABELS*            |                                                   |
 | kind/bug                 | A confirmed bug in Prometheus.                    |
@@ -30,8 +26,5 @@ The following is the list of labels we use the descriptions. Soon, the owners fo
 | priority/Pmaybe          | Still under discussion, not accepted yet.         |
 | &nbsp;                                                                       |
 | *Misc. Labels*           |                                                   |
-| dev-2.0                  | For tracking the 2.0 release.                     |
 | help-wanted              | We really want this feature but don't have the time to do it. Will accept/mentor contributions.             |
-| low hanging fruit        | For newcomers to Prometheus code-base. Mentoring is available.|
-| not-as-easy-as-it-looks  | Issues that require context and not trivial.      |
 | wont-fix                 | Issues/Feature requests that are anti-patterns or out of scope..   |
