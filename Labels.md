@@ -1,5 +1,5 @@
 The following is the list of labels we use the descriptions. The basic structure
-is taken from the Prometheus project: https://github.com/prometheus/prometheus/wiki/Label-Names-and-Descriptions
+is taken from the Prometheus project: https://github.com/prometheus/prometheus/wiki/Label-Names-and-Descriptions but some labels are added/deleted.
 
 
 
@@ -13,6 +13,7 @@ is taken from the Prometheus project: https://github.com/prometheus/prometheus/w
 | *KIND LABELS*            |                                                   |
 | kind/bug                 | A confirmed bug in Prometheus.                    |
 | kind/cleanup             | For refactorings, removing old config/flag, etc.  |
+| kind/testing             | Testing changes                                   |
 | kind/documentation       | For missing/old docs.                             |
 | kind/enhancement         | For feature requests.                             |
 | kind/more-info-needed    | When we require info from author, for reproducing the bug, etc.|
