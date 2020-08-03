@@ -13,6 +13,8 @@ This package proper:
   - Edit github release message
 
 Update docker image for timescaledb-single if the extension has changed.
+Update the docker image for timescaledev/timescale_prometheus_extra if the extension has changed.
+ 
 
 Now update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
