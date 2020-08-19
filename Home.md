@@ -9,7 +9,11 @@ This package proper:
   - run `GITHUB_TOKEN=??? goreleaser`
   - Run `helm package helm-chart/`
   - Copy helm package into charts dir
-  - Run `helm repo index charts` and upload new package and index.yaml (make sure to give public permissions)
+  - in charts dir run 
+    - `/usr/local/bin/aws --profile <profile> s3 sync s3://charts.timescale.com .`
+    - `helm repo index .`
+    - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
+
   - Edit github release message
 
 Update docker image for timescaledb-single if the extension has changed.
@@ -28,4 +32,7 @@ Now update timescale-observability:
   - cd ..
   - run `helm package chart`
   - Copy helm package into charts dir
-  - Run `helm repo index charts` and upload new package and index.yaml (make sure to give public permissions)
+  - in charts dir run 
+    - `/usr/local/bin/aws --profile <profile> s3 sync s3://charts.timescale.com .`
+    - `helm repo index .`
+    - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
