@@ -1,8 +1,8 @@
 Release checklist:
 
-This package proper:
+# This package proper:
   - Update helm-chart/Chart.yml 
-  - Update main.Version in version_info.go
+  - Update Version in pkg/version/version.go
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
   - PR & Merge
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
@@ -13,14 +13,15 @@ This package proper:
     - `/usr/local/bin/aws --profile <profile> s3 sync s3://charts.timescale.com .`
     - `helm repo index .`
     - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
+  - Edit Github release message
 
-  - Edit github release message
-
-Update docker image for timescaledb-single if the extension has changed.
-Update the docker image for timescaledev/timescale_prometheus_extra if the extension has changed.
+## DB Docker images
+If the extra extension has changed: 
+ - Update docker image for timescaledb-single.
+ - Update the docker image for timescaledev/timescale_prometheus_extra.
  
 
-Now update timescale-observability:
+# Update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
   - Update chart/values.yml: change `timescale-prometheus.image` to the appropriate tag. 
   - Run `helm dependency update chart/`
