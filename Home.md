@@ -19,7 +19,6 @@ Release checklist:
 If the extra extension has changed: 
  - Update docker image for timescaledb-single.
  - Update the docker image for timescaledev/timescale_prometheus_extra.
- 
 
 # Update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
@@ -37,3 +36,8 @@ If the extra extension has changed:
     - `/usr/local/bin/aws --profile <profile> s3 sync s3://charts.timescale.com .`
     - `helm repo index .`
     - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
+
+# Post-release
+ - Update Version in pkg/version/version.go to next devel version
+ - Commit: `git commit -a -m "Prepare for the 0.1.0-beta.xxx Development cycle"`
+ - PR & Merge
