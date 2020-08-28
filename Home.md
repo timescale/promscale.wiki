@@ -23,6 +23,7 @@ If the extra extension has changed:
 # Update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
   - Update chart/values.yml: change `timescale-prometheus.image` to the appropriate tag. 
+  - Update version in install-cli.sh
   - Run `helm dependency update chart/`
   - Commit: `git commit -a -m "Release 0.1.0-alpha.4"`
   - PR, test locally, merge
