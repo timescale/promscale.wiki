@@ -18,7 +18,7 @@ Release checklist:
 ## DB Docker images
 If the extra extension has changed: 
  - Update docker image for timescaledb-single.
- - Update the docker image for timescaledev/timescale_prometheus_extra.
+ - Update the docker image for timescaledev/prometheus-extension. Remember to update TIMESCALEDB_VER
 
 # Update timescale-observability:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
