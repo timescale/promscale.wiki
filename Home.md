@@ -26,6 +26,7 @@ If the extra extension has changed:
   - Update version in install-cli.sh
   - Run `helm dependency update chart/`
   - Run ` bash generate-deploy-script.sh`
+  - Run `cd cli && go mod tidy && cd ..`
   - Commit: `git commit -a -m "Release 0.1.0-alpha.4"`
   - PR, test locally, merge
   - git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1
