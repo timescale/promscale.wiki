@@ -3,6 +3,7 @@ Release checklist:
 # This package proper:
   - Update helm-chart/Chart.yml 
   - Update Version in pkg/version/version.go
+  - Update prom-migrator version  (2 places)
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
   - PR & Merge
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
