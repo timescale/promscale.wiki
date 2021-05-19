@@ -21,9 +21,10 @@ If the extra extension has changed:
  - Update docker image for timescaledb-single.
  - Update the docker image for timescaledev/prometheus-extension. Remember to update TIMESCALEDB_VER
 
-# Update timescale-observability:
+# Update tobs:
   - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
-  - Update chart/values.yml: change `timescale-prometheus.image` to the appropriate tag. 
+  - Update chart/values.yml: change `promscale.image` to the appropriate tag. 
+  - Update version.go 
   - Update version in install-cli.sh
   - Run `helm dependency update chart/`
   - Run ` bash generate-deploy-script.sh`
