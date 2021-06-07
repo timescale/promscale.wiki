@@ -4,6 +4,7 @@ Release checklist:
   - Update helm-chart/Chart.yml 
   - Update Promscale and PromMigrator in pkg/version/version.go
   - Update prom-migrator version in .goreleaser (2 places)
+  - Run bash generate-deploy-script.sh
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
   - PR & Merge
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
