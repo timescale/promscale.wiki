@@ -8,7 +8,7 @@ Release checklist:
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
   - PR & Merge
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
-  - run `GITHUB_TOKEN=??? goreleaser -f build/.goreleaser`
+  - make sure goreleaser action runs (manual run `GITHUB_TOKEN=??? goreleaser -f build/.goreleaser`)
   - Run `helm package helm-chart/`
   - Copy helm package into charts dir
   - in charts dir run 
