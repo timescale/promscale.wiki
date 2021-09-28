@@ -42,6 +42,6 @@ If the extra extension has changed:
     - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
 
 # Post-release
- - Update Version in pkg/version/version.go to next devel version
+ - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
  - Commit: `git commit -a -m "Prepare for the next development cycle"`
  - PR & Merge
