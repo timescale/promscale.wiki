@@ -24,11 +24,11 @@ Note: Currently only @cevian can upload the charts to the s3 bucket below.
     - `helm repo index .`
     - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
 
-## Prepare GitHub release message
+## Set GitHub release message
 
-TODO: Convention for preparing release message
+The `goreleaser` GitHub Action should automatically create a new release, but the release notes need to be updated.
 
-  - Update release message
+TODO: Conventions for how we prepare a release message
 
 ## Post-release
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
