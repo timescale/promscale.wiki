@@ -28,7 +28,21 @@ Note: Currently only @cevian can upload the charts to the s3 bucket below.
 
 The `goreleaser` GitHub Action should automatically create a new release, but the release notes need to be updated.
 
-TODO: Conventions for how we prepare a release message
+### Changelog
+
+Determine the most recent release `<PREV_RELEASE>` and the current release `<CURRENT_RELEASE>`, and then run the following git command:
+
+```
+git log --oneline --no-merges --decorate=no <PREV_RELEASE>..<CURRENT_RELEASE>
+```
+
+### Thanks
+
+It's nice to shout out to community members who've contributed some changes. Use the following to find all authors (and then figure out who are internal and external on your own):
+
+```
+git shortlog --summary --numbered --email <PREV_RELEASE>..<CURRENT_RELEASE>
+```
 
 ## Post-release
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
