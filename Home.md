@@ -13,12 +13,9 @@ Releasing `promscale` consists of the following steps:
 ## Prepare git tag
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
 
-## Create release with goreleaser
-  - make sure goreleaser action runs (manual run `GITHUB_TOKEN=??? goreleaser -f build/.goreleaser`)
-
 ## Export helm charts
 
-TODO: Who can export these images to `charts.timescale.com`?
+Note: Currently only @cevian can upload the charts to the s3 bucket below.
 
   - Run `helm package helm-chart/`
   - Copy helm package into charts dir
