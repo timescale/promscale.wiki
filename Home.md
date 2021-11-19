@@ -28,6 +28,12 @@ Note: Currently only @cevian can upload the charts to the s3 bucket below.
 
 The `goreleaser` GitHub Action should automatically create a new release, but the release notes need to be updated.
 
+The following sections describe the different aspects of the release which should be highlighted.
+
+Here are a couple of good examples of release notes which can be used for comparison:
+- [Full release 0.6.0](https://github.com/timescale/promscale/releases/tag/0.6.0)
+- [Patch release 0.6.2](https://github.com/timescale/promscale/releases/tag/0.6.2)
+
 ### Headline Features
 
 Describe the major features of this release. Point to announcements or blog posts for reference.
@@ -59,6 +65,14 @@ Highlight functionality which has been removed in this release, and point out th
 ### Upgrade notes
 
 Provide any notes on special steps that users must take during the upgrade, e.g. configuration changes which must (or can) be made.
+
+### Docker images
+
+Provide the command to pull the docker images
+
+Template:
+- `docker pull timescale/promscale:0.6.0`
+- `docker pull timescale/promscale:0.6`
 
 ## Post-release
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
