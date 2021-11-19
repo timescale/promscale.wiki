@@ -28,9 +28,9 @@ Note: Currently only @cevian can upload the charts to the s3 bucket below.
 
 The `goreleaser` GitHub Action should automatically create a new release, but the release notes need to be updated.
 
-## Headline Features
+### Headline Features
 
-Describe the major features of this release. Point to announcements
+Describe the major features of this release. Point to announcements or blog posts for reference.
 
 ### Changelog
 
