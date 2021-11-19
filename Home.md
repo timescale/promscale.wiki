@@ -28,6 +28,10 @@ Note: Currently only @cevian can upload the charts to the s3 bucket below.
 
 The `goreleaser` GitHub Action should automatically create a new release, but the release notes need to be updated.
 
+## Headline Features
+
+Describe the major features of this release. Point to announcements
+
 ### Changelog
 
 Determine the most recent release `<PREV_RELEASE>` and the current release `<CURRENT_RELEASE>`, and then run the following git command:
@@ -43,6 +47,18 @@ It's nice to shout out to community members who've contributed some changes. Use
 ```
 git shortlog --summary --numbered --email <PREV_RELEASE>..<CURRENT_RELEASE>
 ```
+
+### Deprecations
+
+Highlight functionality which has been deprecated in this release, and give and indication of when users can expect that the deprecated functionality will be removed.
+
+### Backwards-incompatible changes
+
+Highlight functionality which has been removed in this release, and point out the alternatives (if present).
+
+### Upgrade notes
+
+Provide any notes on special steps that users must take during the upgrade, e.g. configuration changes which must (or can) be made.
 
 ## Post-release
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
