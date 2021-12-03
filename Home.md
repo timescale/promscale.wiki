@@ -17,6 +17,7 @@ Releasing `promscale` consists of the following steps:
 ## Export helm charts
 
 Note: Currently only @cevian can upload the charts to the s3 bucket below.
+Note 2: has to be done after go-releaser because it requires the docker images to be published
 
   - Run `helm package helm-chart/`
   - Copy helm package into charts dir
