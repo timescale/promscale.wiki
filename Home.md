@@ -28,7 +28,7 @@ Note 2: has to be done after go-releaser because it requires the docker images t
 
 ## Set GitHub release message
 
-The `goreleaser` GitHub Action should automatically create a new release, but the release notes need to be updated.
+The `goreleaser` GitHub Action will automatically create a new release with the generated binaries, docker images, and a changelog attached. 
 
 The following sections describe the different aspects of the release which should be highlighted.
 
@@ -39,14 +39,6 @@ Here are a couple of good examples of release notes which can be used for compar
 ### Headline Features
 
 Describe the major features of this release. Point to announcements or blog posts for reference.
-
-### Changelog
-
-Determine the most recent release `<PREV_RELEASE>` and the current release `<CURRENT_RELEASE>`, and then run the following git command:
-
-```
-git log --oneline --no-merges --decorate=no <PREV_RELEASE>..<CURRENT_RELEASE>
-```
 
 ### Thanks
 
@@ -68,13 +60,13 @@ Highlight functionality which has been removed in this release, and point out th
 
 Provide any notes on special steps that users must take during the upgrade, e.g. configuration changes which must (or can) be made.
 
-### Docker images
+### Changelog
 
-Provide the command to pull the docker images
+This will be automatically populated by `goreleaser`. Remove all bors merge commits and dependabot version bump commits.
 
-Template:
-- `docker pull timescale/promscale:0.6.0`
-- `docker pull timescale/promscale:0.6`
+### Docker Images
+
+This will be automatically populated by `goreleaser`.
 
 ## Post-release
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
