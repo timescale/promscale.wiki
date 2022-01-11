@@ -3,7 +3,7 @@
 Releasing `promscale` consists of the following steps:
 
 ## Prepare and merge release PR
-  - Update helm-chart/Chart.yml 
+  - Update `version` and `appVersion` in `deploy/helm-chart/Chart.yml`
   - Update Promscale, PromMigrator, and supported `promscale_extension` versions in `pkg/version/version.go`
   - Update `prom-migrator` and `jaeger-query-proxy` version in `build/.goreleaser.yml` (2 places each)
   - Run `./scripts/generate-deploy-script.sh`
