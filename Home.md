@@ -7,6 +7,7 @@ Releasing `promscale` consists of the following steps:
   - Update Promscale, PromMigrator, and supported `promscale_extension` versions in `pkg/version/version.go`
   - Update `prom-migrator` and `jaeger-query-proxy` version in `build/.goreleaser.yml` (2 places each)
   - Run `./scripts/generate-deploy-script.sh`
+  - Finalize CHANGELOG, adding release version and date
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
   - PR & Merge
 
