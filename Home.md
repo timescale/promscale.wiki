@@ -15,18 +15,6 @@ Releasing `promscale` consists of the following steps:
   - git pull the master branch with PR merged && triple check that you have the right commit checked out. 
   - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
 
-## Export helm charts
-
-Note: Currently only @cevian can upload the charts to the s3 bucket below.
-Note 2: has to be done after go-releaser because it requires the docker images to be published
-
-  - Run `helm package helm-chart/`
-  - Copy helm package into charts dir
-  - in charts dir run 
-    - `/usr/local/bin/aws --profile <profile> s3 sync s3://charts.timescale.com .`
-    - `helm repo index .`
-    - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
-
 ## Set GitHub release message
 
 The `goreleaser` GitHub Action will automatically create a new release with the generated binaries, docker images, and a changelog attached. 
