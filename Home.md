@@ -1,29 +1,60 @@
 # Release checklist
 
-Releasing `promscale` consists of the following steps:
+## Table of contents
+- [Step-by-step release process](#step-by-step-release-process)
+	- [Prepare release PR](#prepare-release-pr)
+	- [Prepare git tag](#prepare-git-tag)
+	- [Create GitHub release notes](#create-github-release-notes)
+	- [(Optional) Update tobs](#optional-update-tobs)
+	- [Post-release](#post-release)
+- [Release notes guide](#release-notes-guide)
 
-## Prepare and merge release PR
+## Step-by-step release process
+
+### Prepare release PR
   - Update `version` and `appVersion` in `deploy/helm-chart/Chart.yml`
   - Update Promscale, PromMigrator, and supported `promscale_extension` versions in `pkg/version/version.go`
-  - Update `prom-migrator` version in `build/.goreleaser.yml` (2 places)
+  - (optionally) Update `prom-migrator` version in `build/.goreleaser.yml` (2 places)
   - Run `./scripts/generate-deploy-script.sh`
   - Finalize CHANGELOG, adding release version and date
   - Commit: `git commit -a -m "Prepare for the 0.1.0-alpha.4 release"`
-  - PR & Merge
+  - Create PR & Merge when ready
 
-## Prepare git tag
+### Prepare git tag
   - git pull the master branch with PR merged && triple check that you have the right commit checked out. 
-  - tag: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1`
+  - tag commit: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1"`
+  - push commit to master branch in main repo (not in fork!) `git push origin 0.1.0-alpha.1`
 
-## Set GitHub release message
+### Create GitHub release notes
 
-The `goreleaser` GitHub Action will automatically create a new release with the generated binaries, docker images, and a changelog attached. 
+The `goreleaser` GitHub Action will automatically create a new draft release with the generated binaries, docker images, and a changelog attached. When it is created contact PM to validate if release notes are correct and click green publish button.
 
-The following sections describe the different aspects of the release which should be highlighted.
+### (Optional) Update tobs
+  - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
+  - Update chart/values.yml: change `promscale.image` to the appropriate tag. 
+  - Update version.go 
+  - Update version in install-cli.sh
+  - Run `helm dependency update chart/`
+  - Run ` bash generate-deploy-script.sh`
+  - Run `cd cli && go mod tidy && cd ..`
+  - Commit: `git commit -a -m "Release 0.1.0-alpha.4"`
+  - PR, test locally, merge
+  - git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1
+
+### Post-release
+ - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
+ - Commit: `git commit -a -m "Prepare for the next development cycle"`
+ - Create PR & Merge when ready
+
+Take a breath. You're done releasing.
+
+## Release notes guide
 
 Here are a couple of good examples of release notes which can be used for comparison:
 - [Full release 0.6.0](https://github.com/timescale/promscale/releases/tag/0.6.0)
 - [Patch release 0.6.2](https://github.com/timescale/promscale/releases/tag/0.6.2)
+
+The following sections describe the different aspects of the release which should be highlighted.
 
 ### Headline Features
 
@@ -52,32 +83,3 @@ Provide any notes on special steps that users must take during the upgrade, e.g.
 ### Changelog
 
 This will be automatically populated by `goreleaser`. Remove all bors merge commits and dependabot version bump commits.
-
-### Docker Images
-
-This will be automatically populated by `goreleaser`.
-
-## Post-release
- - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
- - Commit: `git commit -a -m "Prepare for the next development cycle"`
- - PR & Merge
-
-## (Optional) Update tobs
-  - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
-  - Update chart/values.yml: change `promscale.image` to the appropriate tag. 
-  - Update version.go 
-  - Update version in install-cli.sh
-  - Run `helm dependency update chart/`
-  - Run ` bash generate-deploy-script.sh`
-  - Run `cd cli && go mod tidy && cd ..`
-  - Commit: `git commit -a -m "Release 0.1.0-alpha.4"`
-  - PR, test locally, merge
-  - git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1
-  - make sure goreleaser action runs (manual run: `cd cli && GITHUB_TOKEN=??? goreleaser && cd ..`)
-  - run `helm package chart`
-  - Copy helm package into charts dir
-  - in charts dir run 
-    - `/usr/local/bin/aws --profile <profile> s3 sync s3://charts.timescale.com .`
-    - `helm repo index .`
-    - `/usr/local/bin/aws --profile <profile> s3 sync --acl public-read . s3://charts.timescale.com`
-
