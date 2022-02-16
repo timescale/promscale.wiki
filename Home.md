@@ -23,7 +23,7 @@
 ### Prepare git tag
   - git pull the master branch with PR merged && triple check that you have the right commit checked out. 
   - tag commit: `git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1"`
-  - push commit to master branch in main repo (not in fork!) `git push origin 0.1.0-alpha.1`
+  - push tag to main repo (not in fork!) `git push origin 0.1.0-alpha.1`
 
 ### Create GitHub release notes
 
