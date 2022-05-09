@@ -45,6 +45,7 @@ The `goreleaser` GitHub Action will automatically create a new draft release wit
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
  - Commit: `git commit -a -m "Prepare for the next development cycle"`
  - Create PR & Merge when ready
+ - Update in Promscale docs to point to the latest release as done in this [PR](https://github.com/timescale/docs/pull/1075) 
 
 Take a breath. You're done releasing.
 
