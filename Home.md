@@ -29,18 +29,6 @@
 
 The `goreleaser` GitHub Action will automatically create a new draft release with the generated binaries, docker images, and a changelog attached. When it is created contact PM to validate if release notes are correct and click green publish button.
 
-### (Optional) Update tobs
-  - Update chart/Chart.yaml: change `version`, `app-version` and `dependencies.timescale-prometheus.version`
-  - Update chart/values.yml: change `promscale.image` to the appropriate tag. 
-  - Update version.go 
-  - Update version in install-cli.sh
-  - Run `helm dependency update chart/`
-  - Run ` bash generate-deploy-script.sh`
-  - Run `cd cli && go mod tidy && cd ..`
-  - Commit: `git commit -a -m "Release 0.1.0-alpha.4"`
-  - PR, test locally, merge
-  - git tag -a 0.1.0-alpha.1 -m "Release 0.1.0-alpha.1" && git push origin 0.1.0-alpha.1
-
 ### Post-release
  - Update Version and PrevReleaseVersion in pkg/version/version.go to next devel version
  - Commit: `git commit -a -m "Prepare for the next development cycle"`
