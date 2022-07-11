@@ -58,8 +58,8 @@ For patch releases:
  
  - Update Promscale docs to point to the latest release as done in this
    [PR](https://github.com/timescale/docs/pull/1075).
- - Create a branch based on the patched released branch.
- - Merge master into the newly created branch.
+ - Create a branch based on master.
+ - Cherry-pick the commits related to the patch.
  - Merge back into master.
 
 Take a breath. You're done releasing.
